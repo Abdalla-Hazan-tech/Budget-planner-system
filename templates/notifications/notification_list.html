@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications - Budget Planner{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Notifications</h2>
+    </div>
+</div>
+
+<div class="list-group shadow">
+    {% for notification in notifications %}
+    <a href="#"
+        class="list-group-item list-group-item-action {% if not notification.is_read %}list-group-item-primary{% endif %}">
+        <div class="d-flex w-100 justify-content-between">
+            <small class="text-muted">{{ notification.created_at }}</small>
+        </div>
+        <p class="mb-1">{{ notification.message }}</p>
+    </a>
+    {% empty %}
+    <div class="list-group-item text-center">
+        No notifications.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

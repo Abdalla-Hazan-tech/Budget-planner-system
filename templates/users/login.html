@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Budget Planner System{% endblock %}
+
+{% block navbar %}
+<!-- Navbar hidden on login page -->
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-12 d-flex justify-content-center">
+        <div class="card shadow-lg border-0 rounded-lg auth-card my-5">
+            <div class="card-header bg-primary bg-gradient text-white text-center py-4">
+                <div class="mb-3">
+                    <i class="fa-solid fa-wallet fa-3x"></i>
+                </div>
+                <h3 class="font-weight-light my-2">Budget Planner System</h3>
+                <p class="mb-0 opacity-75">Sign in to manage your finances</p>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-block">Login</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center py-3">
+                <div class="small"><a href="{% url 'register' %}">Need an account? Sign up!</a></div>
+                <div class="small"><a href="{% url 'password_reset' %}">Forgot password?</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
